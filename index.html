@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAT-LIVRAISONS | Livraison Express & Sécurisée à Abidjan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #09090B;
+      color: #F4F4F5;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased pb-20">
+
+  <!-- En-tête -->
+  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur border-b border-white/10">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-orange-500 flex items-center justify-center text-zinc-950 font-black">
+          <i data-lucide="bike" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="font-extrabold text-sm sm:text-base tracking-tight text-orange-400">KAT-LIVRAISONS</p>
+          <p class="text-[11px] text-zinc-400">Abidjan & Banlieue • Dès 1 500 FCFA</p>
+        </div>
+      </div>
+
+      <a href="https://wa.me/2250708498044?text=Bonjour%20Kat-Livraisons%20%F0%9F%91%8B%20J%27ai%20un%20colis%20%C3%A0%20livrer." target="_blank"
+         class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 transition">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- Hero -->
+    <section class="rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-orange-950/30 border border-white/10 p-5 sm:p-8">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-300 border border-orange-500/25 mb-3">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Base : Yopougon (Millionnaire) • Réponse rapide
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        Livraison rapide & sécurisée partout à <span class="text-orange-400">Abidjan</span>.
+      </h1>
+      <p class="text-zinc-400 text-sm sm:text-base mt-2.5 max-w-xl">
+        Calculez le tarif exact selon votre commune de récupération et de livraison, puis envoyez votre commande directement sur notre WhatsApp.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="#calculateur" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-sm flex items-center gap-2 transition">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          <span>Calculer mon tarif</span>
+        </a>
+        <a href="#grilles" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-semibold text-sm transition">
+          Voir les grilles
+        </a>
+      </div>
+    </section>
+
+    <!-- Calculateur interactif -->
+    <section id="calculateur" class="rounded-2xl bg-zinc-900 border border-white/10 p-5 sm:p-6 space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+          <i data-lucide="navigation" class="w-5 h-5 text-orange-400"></i>
+          <span>Calculateur de livraison</span>
+        </h2>
+        <p class="text-xs text-zinc-400 mt-1">Sélectionnez le lieu de récupération et la destination pour voir le prix exact.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">1. Lieu de récupération (Départ)</label>
+          <select id="pickupSelect" onchange="updateDestinations()" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-orange-500">
+            <option value="adjame">Adjamé</option>
+            <option value="cocody">Cocody</option>
+            <option value="koumassi">Koumassi</option>
+            <option value="yopougon">Yopougon</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">2. Commune de livraison (Arrivée)</label>
+          <select id="dropoffSelect" onchange="calculatePrice()" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-orange-500"></select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Type de colis (optionnel)</label>
+          <input id="colisInput" type="text" placeholder="Ex: Chaussures, vêtement, enveloppe..." class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Quartier / Précision (optionnel)</label>
+          <input id="detailInput" type="text" placeholder="Ex: Angré 8e tranche, Carrefour..." class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-orange-500" />
+        </div>
+      </div>
+
+      <!-- Résultat prix -->
+      <div class="rounded-xl bg-zinc-950 border border-orange-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-zinc-400">Tarif estimé pour votre course</p>
+          <p id="priceResult" class="text-2xl sm:text-3xl font-extrabold text-orange-400 mt-0.5">1 500 FCFA</p>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Commander sur WhatsApp</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Grilles tarifaires par zone de départ -->
+    <section id="grilles" class="space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg sm:text-xl font-bold">Nos grilles tarifaires</h2>
+        <span class="text-xs text-zinc-400">Choisissez votre zone de départ</span>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="tabButtons">
+        <button onclick="renderGrid('adjame', this)" class="grid-tab px-4 py-2 rounded-xl bg-orange-500 text-zinc-950 font-bold text-xs whitespace-nowrap">Départ Adjamé</button>
+        <button onclick="renderGrid('cocody', this)" class="grid-tab px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 font-semibold text-xs whitespace-nowrap">Départ Cocody</button>
+        <button onclick="renderGrid('koumassi', this)" class="grid-tab px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 font-semibold text-xs whitespace-nowrap">Départ Koumassi</button>
+        <button onclick="renderGrid('yopougon', this)" class="grid-tab px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 font-semibold text-xs whitespace-nowrap">Départ Yopougon</button>
+      </div>
+
+      <div id="gridCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Pied de page / Contact -->
+    <footer class="rounded-2xl bg-zinc-900 border border-white/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
+      <div class="space-y-1">
+        <p class="font-bold text-orange-400">KAT-LIVRAISONS</p>
+        <p class="text-zinc-400 text-xs flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i> Yopougon (Millionnaire), Abidjan
+        </p>
+        <p class="text-zinc-400 text-xs flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i> +225 07 08 49 80 44
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="tel:+2250708498044" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Appeler
+        </a>
+        <a href="https://wa.me/2250708498044" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Écrire sur WhatsApp
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "2250708498044";
+
+    const LABELS = {
+      adjame: "Adjamé",
+      cocody: "Cocody",
+      koumassi: "Koumassi",
+      yopougon: "Yopougon"
+    };
+
+    // Tarifs exacts issus des 4 grilles officielles Kat-Livraisons
+    const PRICING = {
+      adjame: {
+        1500: ["Yopougon", "Treichville", "Attécoubé", "Plateau", "Marcory"],
+        2000: ["Cocody", "Angré", "Koumassi", "Port-Bouët"],
+        2500: ["Bingerville", "Anyama"],
+        3000: ["Songon", "Bassam"]
+      },
+      cocody: {
+        1500: ["Adjamé", "Treichville", "Attécoubé", "Plateau"],
+        2000: ["Bingerville", "Yopougon", "Marcory", "Koumassi", "Abobo"],
+        2500: ["Port-Bouët", "Anyama"],
+        3000: ["Songon", "Bassam"]
+      },
+      koumassi: {
+        1500: ["Adjamé", "Treichville", "Attécoubé", "Plateau", "Marcory"],
+        2000: ["Port-Bouët", "Abobo", "Yopougon"],
+        2500: ["Anyama"],
+        3000: ["Songon", "Bassam"]
+      },
+      yopougon: {
+        1500: ["Adjamé", "Abobo", "Attécoubé", "Plateau"],
+        2000: ["Cocody", "Angré", "Marcory", "Koumassi"],
+        2500: ["Bingerville", "Port-Bouët"],
+        3000: ["Songon", "Bassam"]
+      }
+    };
+
+    function formatFCFA(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+    }
+
+    function updateDestinations() {
+      const pickup = document.getElementById("pickupSelect").value;
+      const dropoff = document.getElementById("dropoffSelect");
+      const tiers = PRICING[pickup];
+      let optionsHTML = "";
+
+      Object.keys(tiers).sort((a, b) => a - b).forEach(price => {
+        tiers[price].forEach(commune => {
+          optionsHTML += `<option value="${price}|${commune}">${commune}</option>`;
+        });
+      });
+
+      dropoff.innerHTML = optionsHTML;
+      calculatePrice();
+    }
+
+    function calculatePrice() {
+      const val = document.getElementById("dropoffSelect").value;
+      if (!val) return;
+      const [price] = val.split("|");
+      document.getElementById("priceResult").textContent = formatFCFA(price);
+    }
+
+    function sendWhatsAppOrder() {
+      const pickup = LABELS[document.getElementById("pickupSelect").value];
+      const [price, dropoff] = document.getElementById("dropoffSelect").value.split("|");
+      const colis = document.getElementById("colisInput").value.trim() || "Non précisé";
+      const detail = document.getElementById("detailInput").value.trim();
+
+      let text = `Bonjour KAT-LIVRAISONS 👋\nJe souhaite commander une livraison :\n`;
+      text += `• Départ (récupération) : ${pickup}\n`;
+      text += `• Destination : ${dropoff}${detail ? " (" + detail + ")" : ""}\n`;
+      text += `• Colis : ${colis}\n`;
+      text += `• Tarif affiché : ${formatFCFA(price)}\n\nMerci de me confirmer la disponibilité d'un livreur 🙏`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function renderGrid(zone, btnEl = null) {
+      if (btnEl) {
+        document.querySelectorAll(".grid-tab").forEach(b => {
+          b.className = "grid-tab px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-zinc-300 font-semibold text-xs whitespace-nowrap";
+        });
+        btnEl.className = "grid-tab px-4 py-2 rounded-xl bg-orange-500 text-zinc-950 font-bold text-xs whitespace-nowrap";
+      }
+
+      const tiers = PRICING[zone];
+      const container = document.getElementById("gridCards");
+      container.innerHTML = Object.keys(tiers).sort((a, b) => a - b).map((price, idx) => `
+        <div class="rounded-2xl p-4 border ${idx % 2 === 0 ? 'bg-orange-500/10 border-orange-500/30' : 'bg-zinc-900 border-white/10'}">
+          <p class="font-extrabold text-lg ${idx % 2 === 0 ? 'text-orange-400' : 'text-zinc-100'}">${formatFCFA(price)}</p>
+          <ul class="mt-2.5 space-y-1 text-xs text-zinc-300">
+            ${tiers[price].map(c => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${idx % 2 === 0 ? 'bg-orange-400' : 'bg-zinc-500'}"></span>${c}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    updateDestinations();
+    renderGrid("adjame");
+    lucide.createIcons();
+  </script>
+</body>
+</html>
